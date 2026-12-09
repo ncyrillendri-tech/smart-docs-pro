@@ -73,6 +73,10 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}nav button{background
  <label>Choisir une ou plusieurs images</label><input id="imageFiles" type="file" accept="image/jpeg,image/png" multiple>
  <div id="imageCount" class="muted">Aucune image sélectionnée.</div>
  <div class="actions"><button id="toPdf" disabled>Convertir en PDF</button></div>
+<div class="actions">
+<input id="pdfToWordFile" type="file" accept="application/pdf">
+<button id="toWord">Convertir PDF en Word</button>
+</div>
  <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
  <h3>Formats prévus</h3><p class="muted">PDF ↔ Word · PDF ↔ Excel · JPG ↔ PDF · Word/Excel vers PDF.</p>
 </section>
