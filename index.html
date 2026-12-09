@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>SMART DOCS PRO</title>
+<style>
+:root{--navy:#102b50;--blue:#2674c8;--bg:#f3f6fa;--ink:#182536;--muted:#687789;--line:#e2e8f0;--white:#fff;--green:#16865b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:17px max(18px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;letter-spacing:.4px}.brand small{display:block;font-weight:400;color:#c9d8e9;font-size:12px}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;font:inherit;font-weight:650;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#eaf1f8;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1040px;margin:auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(120deg,#102b50,#205b91);color:white;border-radius:20px;padding:25px;margin-bottom:20px}
+.hero h1{font-size:clamp(25px,5vw,36px);margin:0 0 7px}.hero p{margin:0;color:#d9e7f5;max-width:620px}
+.notice{background:#fff7e6;border:1px solid #f4d89a;padding:12px 14px;border-radius:12px;color:#75531a;margin:16px 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.tile,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px #102b5008}
+.tile{cursor:pointer;text-align:left;color:var(--ink);transition:.15s}.tile:hover{border-color:#8db5df;transform:translateY(-2px)}
+.tile .emoji{font-size:25px}.tile h3{margin:8px 0 3px}.tile p{margin:0;color:var(--muted);font-size:13px}
+.panel{margin-top:18px}.panel h2{margin:0 0 13px;font-size:21px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;margin:5px 0 12px}
+label{font-size:13px;font-weight:700;color:#435368}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}
+.filelist{padding-left:18px}.filelist li{margin:7px 0}
+.badge{display:inline-block;background:#e7f6ef;color:#116747;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.cv-preview{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;min-height:150px}
+.cv-preview h3{color:var(--navy);margin:0}.cv-preview hr{border:0;border-top:2px solid var(--blue)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}nav button{background:#e8eef5;color:var(--navy)}nav button.active{background:var(--navy);color:white}
+@media(max-width:540px){header{padding:14px 16px}main{padding:16px 12px 45px}.hero{padding:20px}.row{display:block}}
+</style>
+</head>
+<body>
+<header><div class="brand">▣ SMART DOCS PRO<small>Tous vos documents, au même endroit.</small></div><button class="secondary" id="accountBtn">👤 Connexion</button></header>
+<main>
+<section class="hero"><h1>Vos documents, simplifiés.</h1><p>Créez un CV, préparez vos documents et convertissez vos fichiers depuis un seul espace.</p></section>
+<div class="notice"><strong>Version prototype :</strong> les outils de démonstration fonctionnent dans votre navigateur. Les paiements Mobile Money, comptes en ligne et conversions Office avancées nécessitent une connexion serveur avant commercialisation.</div>
+<nav><button class="active" data-page="home">Accueil</button><button data-page="cv">Créer un CV</button><button data-page="scan">Scanner</button><button data-page="convert">Convertir</button><button data-page="files">Mes fichiers</button><button data-page="premium">Premium</button></nav>
+<section id="home" class="page">
+ <div class="grid">
+  <button class="tile" data-go="cv"><div class="emoji">📄</div><h3>Créer un CV</h3><p>Préparez un CV professionnel.</p></button>
+  <button class="tile" data-go="scan"><div class="emoji">📷</div><h3>Scanner un document</h3><p>Importer une photo ou un scan.</p></button>
+  <button class="tile" data-go="convert"><div class="emoji">🔄</div><h3>Outils PDF & images</h3><p>Images vers PDF et téléchargements.</p></button>
+  <button class="tile" data-go="files"><div class="emoji">🗂️</div><h3>Mes fichiers</h3><p>Retrouvez les fichiers créés ici.</p></button>
+  <button class="tile" data-go="premium"><div class="emoji">⭐</div><h3>Passer à Premium</h3><p>Découvrez les offres envisagées.</p></button>
+  <button class="tile" data-go="account"><div class="emoji">👤</div><h3>Mon compte</h3><p>Utilisation avec ou sans inscription.</p></button>
+ </div>
+</section>
+<section id="cv" class="page hidden panel">
+ <h2>Créer un CV</h2><p class="muted">Remplissez les champs puis générez un CV imprimable ou enregistrable en PDF.</p>
+ <div class="row"><div><label>Nom complet</label><input id="cvName" placeholder="Ex. Awa Kouassi"></div><div><label>Poste recherché</label><input id="cvRole" placeholder="Ex. Assistante administrative"></div></div>
+ <div class="row"><div><label>Téléphone</label><input id="cvPhone" placeholder="+225 ..."></div><div><label>Email</label><input id="cvEmail" placeholder="nom@email.com"></div></div>
+ <label>Profil professionnel</label><textarea id="cvProfile" rows="3" placeholder="Présentez-vous en quelques phrases"></textarea>
+ <label>Expériences et formations</label><textarea id="cvExperience" rows="5" placeholder="2023–2025 : Entreprise / poste / missions&#10;2020–2023 : Diplôme / établissement"></textarea>
+ <label>Compétences</label><input id="cvSkills" placeholder="Bureautique, communication, gestion...">
+ <div class="actions"><button id="makeCv">Générer mon CV</button><button class="secondary" id="printCv">Imprimer / Enregistrer PDF</button></div>
+ <div id="cvPreview" class="cv-preview" style="margin-top:16px"><span class="muted">L'aperçu de votre CV apparaîtra ici.</span></div>
+</section>
+<section id="scan" class="page hidden panel">
+ <h2>Scanner / importer un document</h2><p class="muted">Sélectionnez une photo ou utilisez l'appareil photo de votre téléphone.</p>
+ <label>Choisir une image ou prendre une photo</label><input type="file" id="scanFile" accept="image/*" capture="environment">
+ <div id="scanPreview" class="cv-preview"><span class="muted">Aucun document sélectionné.</span></div>
+ <div class="actions"><button id="downloadScan" disabled>Télécharger l'image</button></div>
+ <p class="muted">Le recadrage automatique, l'OCR et l'assemblage de plusieurs pages seront ajoutés dans une prochaine version.</p>
+</section>
+<section id="convert" class="page hidden panel">
+ <h2>Convertisseur simple</h2><p class="muted">La version prototype convertit les images JPG/PNG en PDF. Les conversions Word/Excel/PDF nécessitent un moteur serveur.</p>
+ <label>Choisir une ou plusieurs images</label><input id="imageFiles" type="file" accept="image/jpeg,image/png" multiple>
+ <div id="imageCount" class="muted">Aucune image sélectionnée.</div>
+ <div class="actions"><button id="toPdf" disabled>Convertir en PDF</button></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+ <h3>Formats prévus</h3><p class="muted">PDF ↔ Word · PDF ↔ Excel · JPG ↔ PDF · Word/Excel vers PDF.</p>
+</section>
+<section id="files" class="page hidden panel">
+ <h2>Mes fichiers sur cet appareil</h2><p class="muted">Les fichiers téléchargés restent dans votre appareil. Cette démonstration ne synchronise pas les documents dans le cloud.</p>
+ <ul id="fileList" class="filelist"><li class="muted">Les téléchargements apparaîtront dans le dossier Téléchargements de votre appareil.</li></ul>
+</section>
+<section id="premium" class="page hidden panel">
+ <h2>Offres SMART DOCS PRO</h2><div class="grid">
+  <div class="tile"><span class="badge">Gratuit</span><h3>0 FCFA</h3><p>CV de base, outils essentiels et scanner image.</p></div>
+  <div class="tile"><span class="badge">À l'unité</span><h3>500 FCFA</h3><p>CV Premium — tarif indicatif à valider.</p></div>
+  <div class="tile"><span class="badge">Pack</span><h3>1 000 FCFA</h3><p>CV + lettre de motivation — tarif indicatif.</p></div>
+  <div class="tile"><span class="badge">Abonnement</span><h3>2 000 FCFA / mois</h3><p>Accès Premium — tarif indicatif.</p></div>
+ </div>
+ <div class="notice">Les paiements Orange Money, MTN MoMo et Wave ne sont pas encore activés. Il faudra choisir un agrégateur de paiement, ouvrir un compte marchand et effectuer des tests avant d'encaisser de vrais paiements.</div>
+ <button id="interest">Je suis intéressé par Premium</button><p id="interestMsg" class="muted"></p>
+</section>
+<section id="account" class="page hidden panel">
+ <h2>Accès avec ou sans compte</h2><p>Vous pouvez utiliser les outils de cette première maquette sans créer de compte.</p>
+ <label>Adresse e-mail (préparation du futur compte)</label><input type="email" placeholder="vous@exemple.com" disabled>
+ <label>Mot de passe</label><input type="password" placeholder="Disponible après mise en place du serveur" disabled>
+ <p class="muted">L'inscription, la connexion et la synchronisation multi-appareils seront intégrées avec une base de données sécurisée.</p>
+</section>
+</main>
+<footer>SMART DOCS PRO · Prototype de première version · Vos documents restent sur votre appareil dans cette démonstration.</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function show(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='account'){}window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+document.getElementById('accountBtn').onclick=()=>show('account');
+const val=id=>document.getElementById(id).value.trim();
+document.getElementById('makeCv').onclick=()=>{
+ const name=val('cvName')||'Votre nom',role=val('cvRole'),profile=val('cvProfile'),exp=val('cvExperience'),skills=val('cvSkills');
+ document.getElementById('cvPreview').innerHTML=`<h3>${escapeHtml(name)}</h3><strong>${escapeHtml(role)}</strong><p>${escapeHtml(val('cvPhone'))} · ${escapeHtml(val('cvEmail'))}</p><hr><h4>PROFIL</h4><p>${escapeHtml(profile)}</p><h4>EXPÉRIENCES & FORMATIONS</h4><p style="white-space:pre-line">${escapeHtml(exp)}</p><h4>COMPÉTENCES</h4><p>${escapeHtml(skills)}</p>`;
+};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('printCv').onclick=()=>{if(!val('cvName'))document.getElementById('makeCv').click();window.print();};
+let scanUrl=null;
+document.getElementById('scanFile').onchange=e=>{const f=e.target.files[0];if(!f)return;scanUrl=URL.createObjectURL(f);document.getElementById('scanPreview').innerHTML=`<img src="${scanUrl}" alt="Document importé" style="max-width:100%;max-height:440px;object-fit:contain">`;document.getElementById('downloadScan').disabled=false;};
+document.getElementById('downloadScan').onclick=()=>{if(!scanUrl)return;const a=document.createElement('a');a.href=scanUrl;a.download='smart-docs-scan.jpg';a.click();};
+const imageInput=document.getElementById('imageFiles');
+imageInput.onchange=()=>{const n=imageInput.files.length;document.getElementById('imageCount').textContent=n?`${n} image(s) sélectionnée(s).`:'Aucune image sélectionnée.';document.getElementById('toPdf').disabled=!n;};
+document.getElementById('toPdf').onclick=async()=>{
+ const files=[...imageInput.files];if(!files.length)return;
+ const {jsPDF}=await import('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(()=>({jsPDF:window.jspdf.jsPDF})).catch(()=>({}));
+ if(!jsPDF){alert("Impossible de charger le moteur PDF. Vérifiez votre connexion Internet puis réessayez.");return;}
+ const pdf=new jsPDF();let first=true;
+ for(const file of files){const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+ const img=new Image();await new Promise(res=>{img.onload=res;img.src=data});
+ const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight(),ratio=Math.min((pageW-20)/img.width,(pageH-20)/img.height),w=img.width*ratio,h=img.height*ratio;
+ if(!first)pdf.addPage();first=false;pdf.addImage(data,file.type==='image/png'?'PNG':'JPEG',(pageW-w)/2,(pageH-h)/2,w,h);
+ }pdf.save('smart-docs-pro.pdf');
+};
+document.getElementById('interest').onclick=()=>document.getElementById('interestMsg').textContent="Merci ! L'inscription Premium sera activée après la mise en place du paiement sécurisé.";
+</script>
+</body></html>
