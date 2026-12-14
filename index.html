@@ -150,15 +150,24 @@ if(!fenetre){
 alert('Autorisez les fenêtres pop-up dans Safari.');
 return;
 }
+const styles = [...document.querySelectorAll('style, link[rel="stylesheet"]')]
+.map(el => el.outerHTML).join('');
+
 fenetre.document.write(`
+<!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <title>Mon CV - SMART DOCS PRO</title>
+${styles}
 <style>
-body{font-family:Arial;padding:25px;color:#222}
+body{background:white!important;padding:25px;color:#222}
+#cvPreview{display:block!important;visibility:visible!important}
 </style>
 </head>
-<body>${contenu}</body>
+<body>
+<div id="cvPreview">${contenu}</div>
+</body>
 </html>
 `);
 fenetre.document.close();
