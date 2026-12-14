@@ -33,6 +33,25 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .cv-preview h3{color:var(--navy);margin:0}.cv-preview hr{border:0;border-top:2px solid var(--blue)}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}nav button{background:#e8eef5;color:var(--navy)}nav button.active{background:var(--navy);color:white}
 @media(max-width:540px){header{padding:14px 16px}main{padding:16px 12px 45px}.hero{padding:20px}.row{display:block}}
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #cvPreview,
+  #cvPreview * {
+    visibility: visible !important;
+  }
+
+  #cvPreview {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    color: black;
+  }
+}
 </style>
 </head>
 <body>
@@ -114,7 +133,12 @@ document.getElementById('makeCv').onclick=()=>{
  document.getElementById('cvPreview').innerHTML=`<h3>${escapeHtml(name)}</h3><strong>${escapeHtml(role)}</strong><p>${escapeHtml(val('cvPhone'))} · ${escapeHtml(val('cvEmail'))}</p><hr><h4>PROFIL</h4><p>${escapeHtml(profile)}</p><h4>EXPÉRIENCES & FORMATIONS</h4><p style="white-space:pre-line">${escapeHtml(exp)}</p><h4>COMPÉTENCES</h4><p>${escapeHtml(skills)}</p>`;
 };
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-document.getElementById('printCv').onclick=()=>{if(!val('cvName'))document.getElementById('makeCv').click();window.print();};
+document.getElementById('printCv').onclick=()=>{
+if(!val('cvName'))document.getElementById('makeCv').click();
+document.body.classList.add('printing-cv');
+window.print();
+document.body.classList.remove('printing-cv');
+};
 let scanUrl=null;
 document.getElementById('scanFile').onchange=e=>{const f=e.target.files[0];if(!f)return;scanUrl=URL.createObjectURL(f);document.getElementById('scanPreview').innerHTML=`<img src="${scanUrl}" alt="Document importé" style="max-width:100%;max-height:440px;object-fit:contain">`;document.getElementById('downloadScan').disabled=false;};
 document.getElementById('downloadScan').onclick=()=>{if(!scanUrl)return;const a=document.createElement('a');a.href=scanUrl;a.download='smart-docs-scan.jpg';a.click();};
