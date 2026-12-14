@@ -135,9 +135,35 @@ document.getElementById('makeCv').onclick=()=>{
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('printCv').onclick=()=>{
 if(!val('cvName'))document.getElementById('makeCv').click();
-document.body.classList.add('printing-cv');
-window.print();
-document.body.classList.remove('printing-cv');
+document.getElementById('printCv').onclick=()=>{
+if(!val('cvName')){
+document.getElementById('makeCv').click();
+}
+const cv=document.getElementById('cvPreview');
+if(!cv){
+alert('Veuillez créer votre CV avant de télécharger.');
+return;
+}
+const contenu=cv.innerHTML;
+const fenetre=window.open('','_blank');
+if(!fenetre){
+alert('Autorisez les fenêtres pop-up dans Safari.');
+return;
+}
+fenetre.document.write(`
+<html>
+<head>
+<title>Mon CV - SMART DOCS PRO</title>
+<style>
+body{font-family:Arial;padding:25px;color:#222}
+</style>
+</head>
+<body>${contenu}</body>
+</html>
+`);
+fenetre.document.close();
+fenetre.focus();
+fenetre.print();
 };
 let scanUrl=null;
 document.getElementById('scanFile').onchange=e=>{const f=e.target.files[0];if(!f)return;scanUrl=URL.createObjectURL(f);document.getElementById('scanPreview').innerHTML=`<img src="${scanUrl}" alt="Document importé" style="max-width:100%;max-height:440px;object-fit:contain">`;document.getElementById('downloadScan').disabled=false;};
