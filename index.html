@@ -83,7 +83,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}nav button{background
 <section id="scan" class="page hidden panel">
  <h2>Scanner / importer un document</h2><p class="muted">Sélectionnez une photo ou utilisez l'appareil photo de votre téléphone.</p>
  <label>Choisir une image ou prendre une photo</label>
-<input type="file" id="scanFile" accept="image/*">
+<input type="file" id="scanFile" accept="image/*" capture="environment">
  <div id="scanPreview" class="cv-preview"><span class="muted">Aucun document sélectionné.</span></div>
  <div class="actions"><button id="downloadScan" disabled>Télécharger l'image</button></div>
  <p class="muted">Le recadrage automatique, l'OCR et l'assemblage de plusieurs pages seront ajoutés dans une prochaine version.</p>
