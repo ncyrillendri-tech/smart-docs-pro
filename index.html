@@ -80,14 +80,30 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}nav button{background
  <div class="actions"><button id="makeCv">Générer mon CV</button><button class="secondary" id="printCv">Imprimer / Enregistrer PDF</button></div>
  <div id="cvPreview" class="cv-preview" style="margin-top:16px"><span class="muted">L'aperçu de votre CV apparaîtra ici.</span></div>
 </section>
+
 <section id="scan" class="page hidden panel">
- <h2>Scanner / importer un document</h2><p class="muted">Sélectionnez une photo ou utilisez l'appareil photo de votre téléphone.</p>
- <label>Choisir une image ou prendre une photo</label>
-<input type="file" id="scanFile" accept="image/*" capture="environment">
- <div id="scanPreview" class="cv-preview"><span class="muted">Aucun document sélectionné.</span></div>
- <div class="actions"><button id="downloadScan" disabled>Télécharger l'image</button></div>
- <p class="muted">Le recadrage automatique, l'OCR et l'assemblage de plusieurs pages seront ajoutés dans une prochaine version.</p>
+  <h2>Scanner / importer un document</h2>
+  <p class="muted">Photographiez un document ou choisissez une image.</p>
+<div class="actions">
+  <button type="button" id="startScanCamera">Ouvrir la caméra intégrée</button>
+  <button type="button" id="takeScanPhoto" disabled>● Obturateur</button>
+  <button type="button" id="stopScanCamera" disabled>Fermer la caméra</button>
+</div>
+<video id="scanCamera" autoplay playsinline muted style="display:none;width:100%;"></video>
+<canvas id="scanCanvas" style="display:none;"></canvas>
+  <label for="scanFile">Prendre une photo ou choisir une image</label>
+  <input type="file" id="scanFile" accept="image/*" capture="environment">
+
+  <div id="scanPreview" class="cv-preview">
+    <span class="muted">Aucun document sélectionné.</span>
+  </div>
+
+  <div class="actions">
+    <button id="downloadScan" disabled>Télécharger l'image</button>
+    <button id="convertScanPdf" disabled>Convertir en PDF</button>
+  </div>
 </section>
+
 <section id="convert" class="page hidden panel">
  <h2>Convertisseur simple</h2><p class="muted">La version prototype convertit les images JPG/PNG en PDF. Les conversions Word/Excel/PDF nécessitent un moteur serveur.</p>
  <label>Choisir une ou plusieurs images</label><input id="imageFiles" type="file" accept="image/jpeg,image/png" multiple>
@@ -215,5 +231,161 @@ document.getElementById('toPdf').onclick=async()=>{
  }pdf.save('smart-docs-pro.pdf');
 };
 document.getElementById('interest').onclick=()=>document.getElementById('interestMsg').textContent="Merci ! L'inscription Premium sera activée après la mise en place du paiement sécurisé.";
+  // SMART DOCS PRO - SCANNER
+const scanInputEl = document.getElementById('scanFile');
+const scanPreviewEl = document.getElementById('scanPreview');
+const scanDownloadEl = document.getElementById('downloadScan');
+const scanPdfEl = document.getElementById('convertScanPdf');
+const scanVideoEl = document.getElementById('scanCamera');
+const scanCanvasEl = document.getElementById('scanCanvas');
+
+let scanBlobData = null;
+let scanObjectUrl = null;
+let scanCameraStream = null;
+
+function showScanResult(blob) {
+  scanBlobData = blob;
+
+  if (scanObjectUrl) URL.revokeObjectURL(scanObjectUrl);
+  scanObjectUrl = URL.createObjectURL(blob);
+
+  scanPreviewEl.innerHTML = '';
+  const previewImage = document.createElement('img');
+  previewImage.src = scanObjectUrl;
+  previewImage.alt = 'Document scanné';
+  previewImage.style.maxWidth = '100%';
+  previewImage.style.height = 'auto';
+  scanPreviewEl.appendChild(previewImage);
+
+  scanDownloadEl.disabled = false;
+  scanPdfEl.disabled = false;
+}
+
+scanInputEl.addEventListener('change', function () {
+  const file = this.files && this.files[0];
+  if (file) showScanResult(file);
+});
+
+scanDownloadEl.addEventListener('click', function () {
+  if (!scanBlobData) return;
+
+  const link = document.createElement('a');
+  link.href = scanObjectUrl;
+  link.download = 'smart-docs-scan.jpg';
+  link.click();
+});
+
+document.getElementById('startScanCamera').addEventListener('click', async function () {
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('Caméra intégrée non disponible. Utilisez le bouton Prendre une photo ou choisir une image.');
+      return;
+    }
+
+    scanCameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' } },
+      audio: false
+    });
+
+    scanVideoEl.srcObject = scanCameraStream;
+    scanVideoEl.style.display = 'block';
+    await scanVideoEl.play();
+
+    document.getElementById('takeScanPhoto').disabled = false;
+    document.getElementById('stopScanCamera').disabled = false;
+  } catch (error) {
+    alert('Impossible d’ouvrir la caméra. Autorisez son accès dans Safari, ou utilisez la sélection de photo.');
+  }
+});
+
+document.getElementById('takeScanPhoto').addEventListener('click', function () {
+  if (!scanVideoEl.videoWidth) {
+    alert('La caméra n’est pas encore prête.');
+    return;
+  }
+
+  scanCanvasEl.width = scanVideoEl.videoWidth;
+  scanCanvasEl.height = scanVideoEl.videoHeight;
+
+  const context = scanCanvasEl.getContext('2d');
+  context.drawImage(scanVideoEl, 0, 0);
+
+  scanCanvasEl.toBlob(function (blob) {
+    if (blob) showScanResult(blob);
+    stopScanCamera();
+  }, 'image/jpeg', 0.92);
+});
+
+function stopScanCamera() {
+  if (scanCameraStream) {
+    scanCameraStream.getTracks().forEach(track => track.stop());
+    scanCameraStream = null;
+  }
+
+  scanVideoEl.srcObject = null;
+  scanVideoEl.style.display = 'none';
+  document.getElementById('takeScanPhoto').disabled = true;
+  document.getElementById('stopScanCamera').disabled = true;
+}
+
+document.getElementById('stopScanCamera').addEventListener('click', stopScanCamera);
+
+scanPdfEl.addEventListener('click', async function () {
+  if (!scanBlobData) {
+    alert('Choisissez ou prenez d’abord une photo.');
+    return;
+  }
+
+  try {
+    if (!window.jspdf) {
+      await import('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    }
+
+    const PDF = window.jspdf && window.jspdf.jsPDF;
+    if (!PDF) throw new Error('Moteur PDF indisponible');
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+      const image = new Image();
+
+      image.onload = function () {
+        const pdf = new PDF('p', 'mm', 'a4');
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const ratio = Math.min((pageW - 20) / image.width, (pageH - 20) / image.height);
+        const width = image.width * ratio;
+        const height = image.height * ratio;
+
+        const format = scanBlobData.type === 'image/png' ? 'PNG' : 'JPEG';
+
+        pdf.addImage(
+          reader.result,
+          format,
+          (pageW - width) / 2,
+          (pageH - height) / 2,
+          width,
+          height
+        );
+
+        pdf.save('smart-docs-document.pdf');
+      };
+
+      image.onerror = function () {
+        alert('Impossible de lire cette image. Essayez une autre photo.');
+      };
+
+      image.src = reader.result;
+    };
+
+    reader.onerror = function () {
+      alert('Impossible de lire le document.');
+    };
+
+    reader.readAsDataURL(scanBlobData);
+  } catch (error) {
+    alert('La conversion PDF a échoué. Vérifiez votre connexion Internet puis réessayez.');
+  }
+});
 </script>
 </body></html>
